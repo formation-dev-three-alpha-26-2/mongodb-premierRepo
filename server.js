@@ -65,6 +65,45 @@ server.post("/produit", async (requete, reponse) => {
   }
 });
 
+server.delete("/produit/:id", async (requete, reponse) => {
+  try {
+    console.log(requete.params);
+
+    let identifiant = requete.params.id;
+    await produit.findByIdAndDelete(identifiant);
+
+    reponse.status(200).send("données supprimé");
+  } catch (error) {
+    reponse.status(500).send("ilya un probléme");
+  }
+});
+
+server.get("/produit/:id", async (requete, reponse) => {
+  try {
+    let identifiant = requete.params.id;
+    let data = await produit.findById(identifiant);
+
+    reponse.status(200).json(data);
+  } catch (error) {
+    console.log(error);
+    reponse.status(500).send("fama mochkla");
+  }
+});
+
+server.put("/produit/:amine", async (requete, reponse) => {
+  try {
+    console.log(requete.params);
+    console.log(requete.body);
+
+    let identifiant = requete.params.amine;
+    await produit.findByIdAndUpdate(identifiant, requete.body);
+
+    reponse.status(200).send("données modifié");
+  } catch (error) {
+    reponse.status(500).send("fama mochkla");
+  }
+});
+
 // async => bech nkolou rahi function hedhi asynchrone
 // await =>
 
